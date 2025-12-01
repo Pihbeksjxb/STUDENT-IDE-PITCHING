@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Your Idea | PitchDesk</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(10px, -15px) rotate(5deg); }
+            50% { transform: translate(0, -25px) rotate(0deg); }
+            75% { transform: translate(-10px, -15px) rotate(-5deg); }
+        }
+
+        @keyframes float-2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(15px, 10px) scale(1.05); }
+            50% { transform: translate(0, 20px) scale(1); }
+            75% { transform: translate(-15px, 10px) scale(0.95); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.6; filter: hue-rotate(0deg); }
+            50% { transform: scale(1.15); opacity: 0.9; filter: hue-rotate(45deg); }
+            100% { transform: scale(1); opacity: 0.6; filter: hue-rotate(0deg); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; background-size: 200% 200%; }
+            50% { background-position: 100% 50%; background-size: 250% 250%; }
+            100% { background-position: 0% 50%; background-size: 200% 200%; }
+        }
+
+        body {
+            position: relative;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #f3f4f6, #e5e7eb, #d1d5db, #9ca3af);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        .floating-shape {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            background: linear-gradient(45deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            right: 8%;
+            background: linear-gradient(45deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+            animation: float-2 18s ease-in-out infinite;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            top: 50%;
+            right: 15%;
+            background: linear-gradient(45deg, rgba(236, 72, 153, 0.1), rgba(139, 92, 246, 0.1));
+            animation: float 20s ease-in-out infinite reverse;
+        }
+        
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .submission-tips {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 2rem;
+        }
+
+        .submit-idea {
+            position: relative;
+            z-index: 5;
+            padding: 4rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group input[type="url"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .button-primary {
+            background-color: #4f46e5;
+            color: white;
+        }
+
+        .button-primary:hover {
+            background-color: #4338ca;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .button-outline {
+            background: transparent;
+            border: 2px solid #4f46e5;
+            color: #4f46e5;
+        }
+
+        .button-outline:hover {
+            background-color: rgba(79, 70, 229, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .button-text {
+            background: none;
+            color: #4f46e5;
+            padding: 0.5rem 1rem;
+        }
+
+        .button-text:hover {
+            text-decoration: underline;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-step-indicator {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .hint {
+            display: block;
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+
+        .file-upload {
+            margin-top: 0.5rem;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload .file-name {
+            margin-left: 1rem;
+            color: #6b7280;
+        }
+
+        .terms {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .terms input[type="checkbox"] {
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">PitchDesk</a></h1>
+            </div>
+            <nav class="nav">
+                <input type="checkbox" id="menu-toggle" class="menu-toggle">
+                <label for="menu-toggle" class="hamburger" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+                <ul class="nav-list">
+                    <li><a href="featured.html">Featured</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="submit-idea.html" class="button button-outline active">Submit Idea</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    
+    <main id="main-content">
+        <section class="page-header">
+            <div class="container">
+                <h1>Submit Your Idea</h1>
+                <p>Share your innovative idea with our community of investors and backers</p>
+            </div>
+        </section>
+
+        <section class="submit-idea">
+            <div class="container">
+                <div class="form-container">
+                    <form id="idea-form" class="idea-form">
+                        <div class="form-step active" id="step1">
+                            <h2>Basic Information</h2>
+                            <p class="form-step-indicator">Step 1 of 3</p>
+                            
+                            <div class="form-group">
+                                <label for="idea-title">Idea Title*</label>
+                                <input type="text" id="idea-title" name="idea-title" required 
+                                       placeholder="A clear, concise title for your idea">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="category">Category*</label>
+                                <select id="category" name="category" required>
+                                    <option value="">Select a category</option>
+                                    <option value="technology">Technology</option>
+                                    <option value="social-impact">Social Impact</option>
+                                    <option value="health-wellness">Health & Wellness</option>
+                                    <option value="education">Education</option>
+                                    <option value="sustainability">Sustainability</option>
+                                    <option value="design-art">Design & Art</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tagline">Tagline*</label>
+                                <input type="text" id="tagline" name="tagline" required
+                                       placeholder="A one-line description of your idea">
+                                <span class="hint">Max 100 characters</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">Detailed Description*</label>
+                                <textarea id="description" name="description" rows="5" required
+                                          placeholder="Tell us about your idea in detail. What problem does it solve? How does it work? What makes it unique?"></textarea>
+                                <span class="hint">Minimum 200 characters</span>
+                            </div>
+
+                            <div class="form-actions">
+                                <a href="#" class="button button-primary">Next: Funding & Goals</a>
+                            </div>
+                        </div>
+
+                        <div class="form-step" id="step2">
+                            <h2>Funding & Goals</h2>
+                            <p class="form-step-indicator">Step 2 of 3</p>
+                            
+                            <div class="form-group">
+                                <label for="funding-goal">Funding Goal ($)*</label>
+                                <div class="input-with-symbol">
+                                    <span class="symbol">$</span>
+                                    <input type="number" id="funding-goal" name="funding-goal" min="100" required
+                                           placeholder="e.g., 5000">
+                                </div>
+                                <span class="hint">Minimum $100</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="duration">Campaign Duration (days)*</label>
+                                <select id="duration" name="duration" required>
+                                    <option value="30">30 days</option>
+                                    <option value="45">45 days</option>
+                                    <option value="60">60 days</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rewards">Rewards for Backers</label>
+                                <textarea id="rewards" name="rewards" rows="4"
+                                          placeholder="Describe any rewards or perks you'll offer to backers at different contribution levels"></textarea>
+                                <span class="hint">Optional but recommended</span>
+                            </div>
+
+                            <div class="form-actions">
+                                <a href="#" class="button button-text">Back</a>
+                                <a href="#" class="button button-primary">Next: Media & Final Details</a>
+                            </div>
+                        </div>
+
+                        <div class="form-step" id="step3">
+                            <h2>Media & Final Details</h2>
+                            <p class="form-step-indicator">Step 3 of 3</p>
+                            
+                            <div class="form-group">
+                                <label for="cover-image">Cover Image*</label>
+                                <div class="file-upload">
+                                    <input type="file" id="cover-image" name="cover-image" accept="image/*" required>
+                                    <label for="cover-image">
+                                        <span class="button button-outline">Choose File</span>
+                                        <span class="file-name">No file chosen</span>
+                                    </label>
+                                    <span class="hint">Recommended size: 1200x800px (JPG, PNG, or GIF)</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="video">Pitch Video (Optional)</label>
+                                <input type="url" id="video" name="video" 
+                                       placeholder="https://youtube.com/your-video">
+                                <span class="hint">A short video (2-3 minutes) explaining your idea</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="team">Team Members</label>
+                                <textarea id="team" name="team" rows="3"
+                                          placeholder="Tell us about yourself and your team (if any)"></textarea>
+                            </div>
+
+                            <div class="form-group terms">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <label for="terms">I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a>*</label>
+                            </div>
+
+                            <div class="form-actions">
+                                <a href="#" class="button button-text">Back</a>
+                                <button type="submit" class="button button-primary">Submit for Review</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="submission-tips">
+                    <h3>Tips for a Successful Pitch</h3>
+                    <ul>
+                        <li>Be clear and concise in your description</li>
+                        <li>Use high-quality images and videos</li>
+                        <li>Set a realistic funding goal</li>
+                        <li>Offer attractive rewards for backers</li>
+                        <li>Share your personal story and passion</li>
+                    </ul>
+                    
+                    <div class="support-box">
+                        <h4>Need Help?</h4>
+                        <p>Our team is here to help you create the best possible pitch. Contact us at <a href="mailto:support@pitchdesk.com">support@pitchdesk.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>PitchDesk</h3>
+                    <p>Connecting student innovators with forward-thinking investors to bring ideas to life.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="featured.html">Featured</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="how-it-works.html">How It Works</a></li>
+                        <li><a href="submit-idea.html">Submit Idea</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p>Email: hello@ideapitch.com</p>
+                    <p>Phone: (123) 456-7890</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">FB</a>
+                        <a href="#" aria-label="Twitter">TW</a>
+                        <a href="#" aria-label="Instagram">IG</a>
+                        <a href="#" aria-label="LinkedIn">IN</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PitchDesk. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

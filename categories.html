@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | PitchDesk</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Static Background -->
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">PitchDesk</a></h1>
+            </div>
+            <nav class="nav">
+                <input type="checkbox" id="menu-toggle" class="menu-toggle">
+                <label for="menu-toggle" class="hamburger" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+                <ul class="nav-list">
+                    <li><a href="featured.html">Featured</a></li>
+                    <li><a href="categories.html" class="active">Categories</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="login.html">Log In</a></li>
+                    <li><a href="signup.html" class="button button-outline">Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="page-header" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=60');
+            padding: 100px 0 60px;">
+            <div class="container" style="text-align: center;">
+                <h1 style="color: white; margin-bottom: 15px;">Browse by Category</h1>
+                <p style="color: white; max-width: 700px; margin: 0 auto 0;">Discover innovative ideas in your area of interest</p>
+            </div>
+        </section>
+
+        <section class="search-section" style="padding: 40px 0; background-color: #f8f9fa; margin-bottom: 40px;">
+            <div class="container" style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <h2 style="margin-bottom: 20px; color: #333;">Search Categories</h2>
+                <div class="search-container" style="display: flex; max-width: 600px; margin: 0 auto;">
+                    <input type="text" placeholder="Search categories..." class="search-input" style="flex: 1; padding: 12px 20px; border: 1px solid #ddd; border-radius: 4px 0 0 4px; font-size: 16px; outline: none;">
+                    <button class="search-button" style="background-color: #4CAF50; color: white; border: none; padding: 0 20px; border-radius: 0 4px 4px 0; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories-section">
+            <div class="container">
+                <div class="categories-grid">
+                    <a href="#" class="category-card">
+                        <div class="category-icon tech">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                                <line x1="8" y1="21" x2="16" y2="21"></line>
+                                <line x1="12" y1="17" x2="12" y2="21"></line>
+                            </svg>
+                        </div>
+                        <h3>Technology</h3>
+                        <p>Cutting-edge tech innovations and digital solutions</p>
+                        <span class="category-count">24 projects</span>
+                    </a>
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon social">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3>Social Impact</h3>
+                        <p>Initiatives making a positive difference</p>
+                        <span class="category-count">18 projects</span>
+                    </a>
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon health">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                            </svg>
+                        </div>
+                        <h3>Health & Wellness</h3>
+                        <p>Innovations for better health and wellbeing</p>
+                        <span class="category-count">15 projects</span>
+                    </a>
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon education">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                            </svg>
+                        </div>
+                        <h3>Education</h3>
+                        <p>Transforming learning experiences</p>
+                        <span class="category-count">22 projects</span>
+                    </a>
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon sustainability">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 3h18v18H3z"></path>
+                                <path d="M7 7h10v10H7z"></path>
+                                <path d="M10 10h4v4h-4z"></path>
+                            </svg>
+                        </div>
+                        <h3>Sustainability</h3>
+                        <p>Eco-friendly and green solutions</p>
+                        <span class="category-count">19 projects</span>
+                    </a>
+
+                    <a href="#" class="category-card">
+                        <div class="category-icon business">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                <line x1="9" y1="21" x2="9" y2="9"></line>
+                            </svg>
+                        </div>
+                        <h3>Business</h3>
+                        <p>Innovative business models and services</p>
+                        <span class="category-count">27 projects</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="cta-section">
+            <div class="container">
+                <h2>Can't find your category?</h2>
+                <p>We're always adding new categories. Let us know what you're interested in!</p>
+                <a href="#" class="button button-primary">Suggest a Category</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>PitchDesk</h3>
+                    <p>Connecting student innovators with forward-thinking investors to bring ideas to life.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="featured.html">Featured</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="how-it-works.html">How It Works</a></li>
+                        <li><a href="submit-idea.html">Submit Idea</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p>Email: hello@ideapitch.com</p>
+                    <p>Phone: (123) 456-7890</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">FB</a>
+                        <a href="#" aria-label="Twitter">TW</a>
+                        <a href="#" aria-label="Instagram">IG</a>
+                        <a href="#" aria-label="LinkedIn">IN</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PitchDesk. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
